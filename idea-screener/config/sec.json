@@ -1,7 +1,7 @@
 {
   "edgar_atom_urls": [
-    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=13D&company=&dateb=&owner=include&count=40&output=atom",
-    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=13G&company=&dateb=&owner=include&count=40&output=atom",
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=SCHEDULE+13D&company=&dateb=&owner=include&count=40&output=atom",
+    "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=SCHEDULE+13G&company=&dateb=&owner=include&count=40&output=atom",
     "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=8-K&company=&dateb=&owner=include&count=40&output=atom"
   ],
   "activist_ciks": [

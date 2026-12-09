@@ -4,12 +4,12 @@ import { fileURLToPath } from "node:url";
 import Parser from "rss-parser";
 import type { IngestDocument, SourceType } from "../types.js";
 import { ingestCaps, scaledMaxItems } from "../screener-mode.js";
+import { fetchSecAtomFeed } from "./sec-atom.js";
 import { readableDocsFromUrl } from "./fetch.js";
 import { extractArticleText } from "./html.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../");
 const BODY_MAX = 400_000;
-const SEC_UA = "tonitinsood-idea-screener contact@tonitinsood.com";
 
 export type LettersConfig = {
   letters: {
@@ -54,11 +54,6 @@ const rss = new Parser({
       "Mozilla/5.0 (compatible; idea-screener/1.0; +https://github.com/tonitinsood/tonitinsood)",
   },
 });
-const secRss = new Parser({
-  timeout: 20_000,
-  headers: { "User-Agent": SEC_UA, Accept: "application/atom+xml,application/xml,text/xml" },
-});
-
 export async function loadJson<T>(rel: string): Promise<T> {
   const text = await readFile(path.join(root, rel), "utf8");
   return JSON.parse(text) as T;
@@ -208,7 +203,7 @@ async function ingestSecFeed(
   : (cfg.max_age_days ?? caps.secMaxAgeDays);
   const keywords8k = (cfg.keywords_8k ?? cfg.keywords ?? []).map((k) => k.toLowerCase());
   try {
-    const feed = await secRss.parseURL(url);
+    const feed = await fetchSecAtomFeed(url);
     for (const item of feed.items.slice(0, caps.secFeedItems)) {
       const title = item.title ?? "";
       const term = String((item as { categories?: string[] }).categories?.[0] ?? "");
@@ -245,8 +240,12 @@ async function ingestSecFeed(
         default_country: "",
       });
     }
-  } catch {
-    /* skip */
+  } catch (err) {
+    console.warn(
+      "[ingestSec]",
+      sourceNameHint || url.slice(0, 80),
+      err instanceof Error ? err.message : err,
+    );
   }
   return out;
 }

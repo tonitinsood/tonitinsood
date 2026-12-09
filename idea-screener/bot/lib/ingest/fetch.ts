@@ -12,18 +12,17 @@ import {
   sanitizeText,
   unreadableNote,
 } from "./readable.js";
+import { SEC_USER_AGENT } from "./sec-atom.js";
 
 const DEFAULT_MAX_BYTES = 8_000_000;
 const UA =
   "Mozilla/5.0 (compatible; idea-screener/1.0; +https://github.com/tonitinsood/tonitinsood)";
-/** SEC requires a descriptive UA with a contact; Mozilla-style UAs get 403. */
-const SEC_UA = "tonitinsood-idea-screener contact@tonitinsood.com";
 const BODY_CHAR_MAX = 400_000;
 
 function userAgentFor(url: string): string {
   try {
     const host = new URL(url).hostname.toLowerCase();
-    if (host.endsWith("sec.gov")) return SEC_UA;
+    if (host.endsWith("sec.gov")) return SEC_USER_AGENT;
   } catch {
     /* keep default */
   }
