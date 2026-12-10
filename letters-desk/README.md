@@ -31,3 +31,4 @@ Edit [`config/funds.json`](../config/funds.json): name, manager, region, and a p
 ## GitHub Pages
 
 Settings → Pages → Build and deployment → Source: **GitHub Actions**. After the workflow has run, the site is `https://tonitinsood.github.io/` (this is the `username/username` repo). If GitHub instead treats it as a project site, use `https://tonitinsood.github.io/tonitinsood/`.
+
