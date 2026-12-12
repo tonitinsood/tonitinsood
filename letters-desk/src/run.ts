@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeSite } from "./build-site.js";
+import { parseDiscoverLimitFromEnv } from "./discover.js";
 import { ingestAll, loadExistingLetters, loadFunds } from "./ingest.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -17,6 +18,10 @@ async function main(): Promise<void> {
   const pdfDir = path.join(siteDir, "pdfs");
   const staticDir = path.join(HERE, "../static");
   const discover = !args.has("--no-discover");
+  const discoverLimitArg = [...args].find((a) => a.startsWith("--discover-limit="));
+  const discoverLimit = discoverLimitArg
+    ? parseDiscoverLimitFromEnv(discoverLimitArg.split("=")[1])
+    : parseDiscoverLimitFromEnv();
   const fmpKey = process.env.FMP_API_KEY?.trim();
 
   const fundsFile = loadFunds(configPath);
@@ -26,6 +31,7 @@ async function main(): Promise<void> {
     pdfDir,
     fmpKey,
     discover,
+    discoverLimit,
     existingLetters,
   });
   if (letters.length === 0) {

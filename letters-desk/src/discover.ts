@@ -8,6 +8,24 @@ const DEFAULT_BLOCKED = new Set([
   "bsdpdfapi-production.up.railway.app",
 ]);
 
+/** Junk IR PDFs that are not partner/shareholder letters. Matched on full URL (lowercased). */
+const DENY_URL_RE =
+  /(?:adv[-_.]?part|form[-_.]?adv|formadv|part[-_.]?2a|customer[-_.]?relationship|\/crs[./_-]|[-_]crs[-_.]|privacy|cookie|gdpr|esg[-_.]?overview|brochure|semiannual[-_.]?report|semi[-_.]?annual[-_.]?report|factsheet|fact[-_.]?sheet|kiid|key[-_.]?investor|prospectus|sustainability[-_.]?report|esg[-_.]?report|annual[-_.]?report[-_.]?20(1\d|2[0-5])|sec\.gov\/archives\/edgar)/i;
+
+const PREFER_RULES: { re: RegExp; score: number }[] = [
+  { re: /shareholder|partner[-_.\s]?letter|investor[-_.\s]?letter/i, score: 12 },
+  { re: /letter|commentary|outlook|update[-_.\s]?letter/i, score: 10 },
+  { re: /quarter|quarterly|q[1-4][\s._-]|[\s._-]q[1-4]\b/i, score: 8 },
+  { re: /\b2026\b/, score: 14 },
+  { re: /\b2025\b/, score: -4 },
+];
+
+const LETTER_LIKE_URL_RE =
+  /shareholder|partner[-_.\s]?letter|investor[-_.\s]?letter|letter|commentary|outlook|update[-_.\s]?letter|quarter|quarterly|q[1-4]/i;
+
+/** After a good 2026 letter URL, ignore lower-scored PDFs from the same page. */
+const JUNK_AFTER_GOOD_SCORE = 6;
+
 function hostOf(url: string): string {
   try {
     return new URL(url).hostname.toLowerCase();
@@ -25,6 +43,36 @@ function absUrl(href: string, base: string): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+export function isDeniedDiscoveryUrl(url: string): boolean {
+  const blob = url.toLowerCase();
+  return DENY_URL_RE.test(blob);
+}
+
+export function scoreDiscoveryUrl(url: string): number {
+  if (isDeniedDiscoveryUrl(url)) return -1_000;
+  const blob = url.toLowerCase();
+  let score = 0;
+  for (const { re, score: pts } of PREFER_RULES) {
+    if (re.test(blob)) score += pts;
+  }
+  return score;
+}
+
+/** Drop denied URLs, sort by discovery score (desc), preserve stability within ties. */
+export function rankDiscoveryPdfUrls(urls: string[]): string[] {
+  return urls
+    .map((url, index) => ({ url, index, score: scoreDiscoveryUrl(url) }))
+    .filter((row) => row.score > -1_000)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((row) => row.url);
+}
+
+export function isGood2026DiscoveryUrl(url: string): boolean {
+  if (isDeniedDiscoveryUrl(url)) return false;
+  const blob = url.toLowerCase();
+  return /\b2026\b/.test(blob) && LETTER_LIKE_URL_RE.test(blob);
 }
 
 export function pdfLinksFromHtml(
@@ -56,7 +104,7 @@ export async function discoverNewPdfs(
   fund: FundConfig,
   knownUrls: Set<string>,
   blockedHosts: string[],
-  limit = 3,
+  limit = 12,
 ): Promise<string[]> {
   if (!fund.index_url) return [];
   const blocked = new Set([...DEFAULT_BLOCKED, ...blockedHosts.map((h) => h.toLowerCase())]);
@@ -69,9 +117,14 @@ export async function discoverNewPdfs(
     return [];
   }
   const links = pdfLinksFromHtml(html, fund.index_url, fund.pdf_url_include, blocked);
+  const ranked = rankDiscoveryPdfUrls(links);
   const fresh: string[] = [];
-  for (const url of links) {
+  let foundGood2026 = false;
+  for (const url of ranked) {
     if (isKnownPdf(url, knownUrls)) continue;
+    const score = scoreDiscoveryUrl(url);
+    if (foundGood2026 && score < JUNK_AFTER_GOOD_SCORE) continue;
+    if (isGood2026DiscoveryUrl(url)) foundGood2026 = true;
     fresh.push(url);
     if (fresh.length >= limit) break;
   }
@@ -97,4 +150,10 @@ export function slugId(fundId: string, url: string, date = ""): string {
     .slice(0, 60);
   const prefix = date ? `${fundId}-${date}` : fundId;
   return `${prefix}-${file}`.replace(/-+/g, "-");
+}
+
+export function parseDiscoverLimitFromEnv(raw = process.env.LETTERS_DESK_DISCOVER_LIMIT): number {
+  const n = Number(raw?.trim());
+  if (Number.isFinite(n) && n >= 1 && n <= 50) return Math.floor(n);
+  return 12;
 }
