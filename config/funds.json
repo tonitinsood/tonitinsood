@@ -175,7 +175,7 @@
       "manager": "",
       "region": "US",
       "priority": true,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.alphyncap.com/"
@@ -275,7 +275,7 @@
       "manager": "Keith D. Smith",
       "region": "US",
       "priority": true,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.bonhoeffercapital.com/"
@@ -286,7 +286,7 @@
       "manager": "",
       "region": "US",
       "priority": true,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.bonsaipartners.com/letters-and-materials"
@@ -482,7 +482,7 @@
       "manager": "David Einhorn",
       "region": "US",
       "priority": true,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.greenlightcapital.com/"
@@ -706,7 +706,7 @@
       "manager": "",
       "region": "US",
       "priority": true,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.qualivian.com/insights"
@@ -735,13 +735,13 @@
       "manager": "Conrad van Tienhoven",
       "region": "US",
       "priority": true,
-      "letter_url": "https://www.riverparkfunds.com/assets/pdfs/rplgf/commentary/RiverPark_Large_Growth_Fund_1Q26_Investor_Letter.pdf",
+      "letter_url": "https://www.riverparkfunds.com/assets/pdfs/rplgf/commentary/RiverPark_Large_Growth_Fund_3Q26_Investor_Letter.pdf",
       "letters": [
         {
-          "id": "riverpark-large-growth-2026-q1",
-          "title": "RiverPark Large Growth Fund 1Q 2026 Investor Letter",
-          "date": "2026-03-31",
-          "pdf_url": "https://www.riverparkfunds.com/assets/pdfs/rplgf/commentary/RiverPark_Large_Growth_Fund_1Q26_Investor_Letter.pdf",
+          "id": "riverpark-large-growth-2026-09-30-riverpark-large-growth-fund-3q26-investor-letter",
+          "title": "RiverPark Large Growth Fund 3Q26 Investor Letter",
+          "date": "2026-09-30",
+          "pdf_url": "https://www.riverparkfunds.com/assets/pdfs/rplgf/commentary/RiverPark_Large_Growth_Fund_3Q26_Investor_Letter.pdf",
           "manager": "Conrad van Tienhoven"
         }
       ],
@@ -818,13 +818,14 @@
       "manager": "Ruane Cunniff Investment Committee",
       "region": "US",
       "priority": true,
-      "letter_url": "https://www.sequoiaetf.com/wp-content/uploads/2026/10/Sequoia-Fund-Q2-2026-Investor-Letter.pdf",
+      "letter_url": "https://www.sequoiaetf.com/wp-content/uploads/2026/11/FINAL-11.19.26-Sequoia-Fund-Q3-2026-Investor-Letter_STAMPED.pdf",
       "letters": [
         {
-          "id": "sequoia-fund-2026-q2",
-          "title": "Sequoia Fund Q2 2026 Investor Letter",
-          "date": "2026-07-14",
-          "pdf_url": "https://www.sequoiaetf.com/wp-content/uploads/2026/10/Sequoia-Fund-Q2-2026-Investor-Letter.pdf"
+          "id": "sequoia-fund-2026-09-30-final-11-19-26-sequoia-fund-q3-2026-investor-letter-stamped",
+          "title": "FINAL 11.19.26 Sequoia Fund Q3 2026 Investor Letter STAMPED",
+          "date": "2026-09-30",
+          "pdf_url": "https://www.sequoiaetf.com/wp-content/uploads/2026/11/FINAL-11.19.26-Sequoia-Fund-Q3-2026-Investor-Letter_STAMPED.pdf",
+          "manager": "Ruane Cunniff Investment Committee"
         }
       ],
       "index_url": "https://www.sequoiaetf.com/resources/"
@@ -911,13 +912,13 @@
       "manager": "Thomas M. Valenzuela",
       "region": "US",
       "priority": true,
-      "letter_url": "https://cdn.prod.website-files.com/668ffcd70c83fa0686a325d2/6a6a9a28973445aefe07a83f_CIO%20Letter%202Q%202026%20Website.pdf",
+      "letter_url": "https://cdn.prod.website-files.com/668ffcd70c83fa0686a325d2/6ada1c58e6009affa3bb0cf7_Stewart%20CIO%20Letter%203Q26%20final.pdf",
       "letters": [
         {
-          "id": "stewart-am-2026-q2",
-          "title": "Stewart Asset Management CIO Letter Q2 2026",
-          "date": "2026-06-30",
-          "pdf_url": "https://cdn.prod.website-files.com/668ffcd70c83fa0686a325d2/6a6a9a28973445aefe07a83f_CIO%20Letter%202Q%202026%20Website.pdf",
+          "id": "stewart-am-2026-09-30-6ada1c58e6009affa3bb0cf7-stewart-20cio-20letter-203q26-20fin",
+          "title": "Stewart CIO Letter 3Q26 Final",
+          "date": "2026-09-30",
+          "pdf_url": "https://cdn.prod.website-files.com/668ffcd70c83fa0686a325d2/6ada1c58e6009affa3bb0cf7_Stewart%20CIO%20Letter%203Q26%20final.pdf",
           "manager": "Thomas M. Valenzuela"
         }
       ],
@@ -929,7 +930,7 @@
       "manager": "",
       "region": "US",
       "priority": true,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.svncapital.com/"
@@ -1005,13 +1006,13 @@
       "manager": "Travis Cocke",
       "region": "US",
       "priority": true,
-      "letter_url": "https://www.vosscap.com/s/Q2-2026-Voss-Letter-to-Partners-VVMF.pdf",
+      "letter_url": "https://www.vosscap.com/s/Q3-2026-Voss-Letter-to-Partners-VVMF-kp55.pdf",
       "letters": [
         {
-          "id": "voss-capital-2026-q2",
-          "title": "Voss Capital Q2 2026 Letter to Partners",
-          "date": "2026-06-30",
-          "pdf_url": "https://www.vosscap.com/s/Q2-2026-Voss-Letter-to-Partners-VVMF.pdf",
+          "id": "voss-capital-2026-09-30-q3-2026-voss-letter-to-partners-vvmf-kp55",
+          "title": "Q3 2026 Voss Letter To Partners VVMF Kp55",
+          "date": "2026-09-30",
+          "pdf_url": "https://www.vosscap.com/s/Q3-2026-Voss-Letter-to-Partners-VVMF-kp55.pdf",
           "manager": "Travis Cocke"
         }
       ],
@@ -1451,7 +1452,7 @@
       "manager": "Eric Stein",
       "region": "US",
       "priority": false,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.voya.com/"
@@ -1472,7 +1473,7 @@
       "manager": "Brendan Murphy",
       "region": "US",
       "priority": false,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.bny.com/"
@@ -1537,7 +1538,7 @@
       "manager": "Jeffrey Smith",
       "region": "US",
       "priority": false,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.starboardvalue.com/"
@@ -1716,7 +1717,7 @@
       "manager": "",
       "region": "US",
       "priority": false,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.mfs.com/"
@@ -1747,7 +1748,7 @@
       "manager": "",
       "region": "US",
       "priority": false,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.bairdassetmanagement.com/"
@@ -1758,7 +1759,7 @@
       "manager": "",
       "region": "US",
       "priority": false,
-      "status": "no_public_pdf",
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
       "index_url": "https://www.wellington.com/"
@@ -2041,10 +2042,17 @@
       "manager": "",
       "region": "US",
       "priority": false,
-      "letter_url": "",
-      "letters": [],
-      "index_url": "https://www.thirdave.com/shareholder-letters/",
-      "status": "no_2026_letter"
+      "letter_url": "https://cdn.prod.website-files.com/649326275bfdeddb91c61d12/6a68ecef31d8096c2a907574_Third%20Ave%20Shareholder%20Letter_TASCX%20Q226.pdf",
+      "letters": [
+        {
+          "id": "third-avenue-value-fund-2026-q2",
+          "title": "Third Avenue Value Fund Shareholder Letter (Q2 2026)",
+          "date": "2026-06-30",
+          "pdf_url": "https://cdn.prod.website-files.com/649326275bfdeddb91c61d12/6a68ecef31d8096c2a907574_Third%20Ave%20Shareholder%20Letter_TASCX%20Q226.pdf",
+          "manager": ""
+        }
+      ],
+      "index_url": "https://www.thirdave.com/shareholder-letters/"
     },
     {
       "id": "aristotle-small-mid-cap-equity",
@@ -2285,10 +2293,10 @@
       "manager": "",
       "region": "US",
       "priority": false,
+      "status": "no_2026_letter",
       "letter_url": "",
       "letters": [],
-      "index_url": "https://www.hardingloevner.com/insights/",
-      "status": "no_public_pdf"
+      "index_url": "https://www.hardingloevner.com/insights/"
     },
     {
       "id": "jemekk-hedge-fund",
