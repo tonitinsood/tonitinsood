@@ -155,6 +155,7 @@ export async function ingestAll(opts: {
   pdfDir: string;
   fmpKey: string | undefined;
   discover: boolean;
+  discoverLimit?: number;
   existingLetters?: LetterRecord[];
 }): Promise<{ letters: LetterRecord[]; failures: { id: string; error: string }[] }> {
   const letters: LetterRecord[] = [];
@@ -182,7 +183,7 @@ export async function ingestAll(opts: {
       });
     }
     if (opts.discover) {
-      const found = await discoverNewPdfs(fund, known, blocked);
+      const found = await discoverNewPdfs(fund, known, blocked, opts.discoverLimit ?? 12);
       for (const url of found) {
         const canon = canonicalPdfUrl(url);
         if (!canon || known.has(canon)) continue;

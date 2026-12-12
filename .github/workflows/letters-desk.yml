@@ -70,6 +70,7 @@ jobs:
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          LETTERS_DESK_DISCOVER_LIMIT: ${{ github.event_name == 'pull_request' && '3' || '12' }}
         run: |
           extra=()
           if [ "${{ github.event_name }}" = "pull_request" ]; then
