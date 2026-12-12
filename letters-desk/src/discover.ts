@@ -100,11 +100,9 @@ export function pdfLinksFromHtml(
   return found;
 }
 
-export async function discoverNewPdfs(
+async function fetchRankedIndexPdfs(
   fund: FundConfig,
-  knownUrls: Set<string>,
   blockedHosts: string[],
-  limit = 12,
 ): Promise<string[]> {
   if (!fund.index_url) return [];
   const blocked = new Set([...DEFAULT_BLOCKED, ...blockedHosts.map((h) => h.toLowerCase())]);
@@ -117,7 +115,35 @@ export async function discoverNewPdfs(
     return [];
   }
   const links = pdfLinksFromHtml(html, fund.index_url, fund.pdf_url_include, blocked);
-  const ranked = rankDiscoveryPdfUrls(links);
+  return rankDiscoveryPdfUrls(links);
+}
+
+/** Ranked PDF hrefs from a fund IR index (for seeding), up to `limit`. */
+export async function discoverIndexedPdfCandidates(
+  fund: FundConfig,
+  blockedHosts: string[],
+  limit = 12,
+): Promise<string[]> {
+  const ranked = await fetchRankedIndexPdfs(fund, blockedHosts);
+  const picked: string[] = [];
+  let foundGood2026 = false;
+  for (const url of ranked) {
+    const score = scoreDiscoveryUrl(url);
+    if (foundGood2026 && score < JUNK_AFTER_GOOD_SCORE) continue;
+    if (isGood2026DiscoveryUrl(url)) foundGood2026 = true;
+    picked.push(url);
+    if (picked.length >= limit) break;
+  }
+  return picked;
+}
+
+export async function discoverNewPdfs(
+  fund: FundConfig,
+  knownUrls: Set<string>,
+  blockedHosts: string[],
+  limit = 12,
+): Promise<string[]> {
+  const ranked = await fetchRankedIndexPdfs(fund, blockedHosts);
   const fresh: string[] = [];
   let foundGood2026 = false;
   for (const url of ranked) {
